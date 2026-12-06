@@ -39,6 +39,10 @@ const routes: RouteRecordRaw[] = [
             title: 'Contacto - Neon Signs Store'
         }
     },
+    {
+        path: '/admin-simple',
+        redirect: '/admin/login'
+    },
     // Admin routes
     {
         path: '/admin/login',
@@ -76,7 +80,8 @@ const routes: RouteRecordRaw[] = [
         name: 'NotFound',
         component: () => import('@/views/NotFound.vue'),
         meta: {
-            title: 'Página no encontrada'
+            title: 'Página no encontrada',
+            hideLayout: true
         }
     }
 ]

@@ -9,7 +9,7 @@ import {
   type User,
   type AuthError
 } from 'firebase/auth';
-import { auth } from '@/config/firebase';
+import { auth, getAdminEmails } from '@/config/firebase';
 import logger from '@/utils/logger'
 
 /**
@@ -22,7 +22,8 @@ export class AuthService {
    */
   static async signIn(email: string, password: string): Promise<User> {
     try {
-      const userCredential = await signInWithEmailAndPassword(auth!, email, password);
+      const normalizedEmail = email.trim().toLowerCase();
+      const userCredential = await signInWithEmailAndPassword(auth!, normalizedEmail, password);
       return userCredential.user;
     } catch (error) {
       logger.error('Firebase signIn error:', error);
@@ -100,43 +101,14 @@ export class AuthService {
   }
 
   /**
-   * Check if user is admin
-   * Admin users are verified by email
+   * Check admin custom claim or the centrally managed Firestore email list.
    */
-  static isAdmin(user: User | null): boolean {
-    if (!user || !user.email) {
-      logger.debug('[AuthService.isAdmin] No user or email present', { user });
-      return false;
-    }
-    // If admin requirement is disabled, any authenticated user is considered admin
-    const requireAdmin = ((import.meta as any)?.env?.VITE_REQUIRE_ADMIN ?? 'true').toString().toLowerCase() !== 'false';
-    logger.debug('[AuthService.isAdmin] requireAdmin raw:', (import.meta as any)?.env?.VITE_REQUIRE_ADMIN, 'parsed:', requireAdmin);
-    if (!requireAdmin) {
-      logger.debug('[AuthService.isAdmin] Admin requirement disabled by env');
-      return true;
-    }
-    // Allow configuring admin emails via env (comma-separated)
-    const envAdmins = (import.meta as any)?.env?.VITE_ADMIN_EMAILS as string | undefined;
-    logger.debug('[AuthService.isAdmin] VITE_ADMIN_EMAILS:', envAdmins);
-    if (envAdmins && envAdmins.trim().length > 0) {
-      const allowed = envAdmins
-        .split(',')
-        .map(e => e.trim().toLowerCase())
-        .filter(Boolean);
-      logger.debug('[AuthService.isAdmin] allowed admin emails:', allowed, 'checking user:', user.email.toLowerCase());
-    }
-    if (envAdmins && envAdmins.trim().length > 0) {
-      const allowed = envAdmins
-        .split(',')
-        .map(e => e.trim().toLowerCase())
-        .filter(Boolean);
-      logger.debug('[AuthService.isAdmin] allowed admin emails:', allowed, 'checking user:', user.email.toLowerCase());
-      return allowed.includes(user.email.toLowerCase());
-    }
-    // Fallback to legacy single admin email
-    const isLegacy = user.email.toLowerCase() === 'ldesidel@hotmail.com';
-    logger.debug('[AuthService.isAdmin] fallback legacy admin check:', isLegacy);
-    return isLegacy;
+  static async isAdmin(user: User | null): Promise<boolean> {
+    if (!user) return false;
+    const token = await user.getIdTokenResult();
+    if (token.claims.admin === true) return true;
+    if (!user.email) return false;
+    return (await getAdminEmails()).includes(user.email.trim().toLowerCase());
   }
 
   /**
