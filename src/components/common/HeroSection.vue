@@ -55,7 +55,7 @@
         <div class="hero-visual">
           <div class="neon-showcase">
             <div class="neon-sign logo-sign">
-              <img src="/logo_neon.png" alt="Cuadros NEON LeD Logo" class="neon-logo-large" />
+              <img src="/logo_neon-560.webp" alt="Cuadros NEON LeD Logo" class="neon-logo-large" width="280" height="280" fetchpriority="high" decoding="async" />
             </div>
             <div class="neon-sign main-sign">
               <span class="neon-text blue glitch-open">

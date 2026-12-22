@@ -11,7 +11,7 @@
       <div class="modal-logo">
         <div class="logo-glow"></div>
         <img
-          src="/logo_neon.png"
+          src="/logo_neon-192.webp"
           alt="Cuadros NEON LeD"
           class="neon-logo"
         />
