@@ -115,3 +115,8 @@ firebase-debug.log
 *.backup.*
 !/.vscode/launch.json
 !/.vscode/tasks.json
+
+# Credenciales de Firebase/Google (nunca versionar)
+*-firebase-adminsdk-*.json
+*service-account*.json
+serviceAccount*.json
