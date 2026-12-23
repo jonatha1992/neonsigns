@@ -8,7 +8,7 @@
             <span class="neon-text pink">Cuadros</span>
             <span class="text-white">NEON</span>
             <span class="text-white">LeD</span>
-            <img src="/logo_neon.png" alt="León Neón" class="logo-icon" />
+            <img src="/logo_neon-192.webp" alt="León Neón" class="logo-icon" width="40" height="40" loading="lazy" decoding="async" />
           </div>
           <p class="footer-description">
             Creamos carteles de neón únicos y personalizados para dar vida a tus ideas.
