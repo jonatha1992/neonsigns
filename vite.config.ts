@@ -1,6 +1,7 @@
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
+import { assertFirebaseEnv } from './scripts/firebase-env'
 
 const imageProxyPlugin = (): Plugin => ({
     name: 'firebase-image-proxy',
@@ -51,8 +52,16 @@ const imageProxyPlugin = (): Plugin => ({
     }
 })
 
+const firebaseEnvPlugin = (): Plugin => ({
+    name: 'require-firebase-env',
+    apply: 'build',
+    configResolved({ mode, envDir }) {
+        assertFirebaseEnv(loadEnv(mode, envDir || __dirname, 'VITE_FIREBASE_'))
+    }
+})
+
 export default defineConfig({
-    plugins: [vue(), imageProxyPlugin()],
+    plugins: [vue(), imageProxyPlugin(), firebaseEnvPlugin()],
     base: '/',
     resolve: {
         alias: {

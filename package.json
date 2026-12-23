@@ -19,7 +19,8 @@
     "firebase:serve": "firebase serve",
     "deploy:auto": "git add . && git commit -m 'deploy: Update website' && git push origin master",
     "push": "git add . && git commit && git push origin master",
-    "test:version": "node --test version-build.check.cjs"
+    "test:version": "node --test version-build.check.cjs",
+    "test:env": "node --test firebase-env.check.mjs"
   },
   "keywords": [
     "vue",
