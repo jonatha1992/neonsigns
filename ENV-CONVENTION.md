@@ -7,6 +7,8 @@ This repo uses Vite's env file conventions. Follow these rules:
 - `.env.development`, `.env.production` - environment specific files (do not store secrets in repo if possible).
 - `.env.production.local` - production local overrides (for CI or local deploy), not committed.
 
+`npm run build` fails if any required `VITE_FIREBASE_*` variable is missing or still has the example value. In the server, `.env.production.local` lives in `neonsigns`, `neonsigns-test-env` and `neonsigns-deploy`; its values are the web config published by Firebase Hosting at `/__/firebase/init.json`.
+
 Recommended workflow:
 
 1. Add `.env.local` to your local machine with real API keys. Never commit it.
