@@ -24,8 +24,8 @@ export function useSEO() {
         keywords: 'carteles neón, letreros luminosos, señalética, diseño personalizado, carteles LED, neon signs',
         ogTitle: 'Cuadros NEON LeD - Carteles de Neón Personalizados',
         ogDescription: 'Diseños únicos de carteles de neón para tu negocio',
-        ogImage: '/og-image.jpg',
-        ogUrl: 'https://cuadros-neon-led.web.app'
+        ogImage: 'https://cuadros-neon.web.app/og-image.png',
+        ogUrl: 'https://cuadros-neon.web.app'
     }
 
     // Update document head with SEO data

@@ -159,7 +159,7 @@ onMounted(async () => {
         keywords: `${foundProduct.name}, cartel neon personalizado, ${categoryName.value.toLowerCase()}, letreros luminosos zona sur`,
         ogTitle: `${foundProduct.name} - Cartel de Neon | Cuadros NEON LeD`,
         ogDescription: foundProduct.description || `Cartel de neon personalizado ${foundProduct.name}`,
-        ogImage: foundProduct.images[0] || '/og-image.jpg',
+        ogImage: foundProduct.images[0] || 'https://cuadros-neon.web.app/og-image.png',
         structuredData: generateProductStructuredData(foundProduct)
       })
     } else {
