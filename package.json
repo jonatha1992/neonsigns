@@ -20,7 +20,7 @@
     "deploy:auto": "git add . && git commit -m 'deploy: Update website' && git push origin master",
     "push": "git add . && git commit && git push origin master",
     "test:version": "node --test version-build.check.cjs",
-    "test:env": "node --test firebase-env.check.mjs"
+    "test:env": "node --test firebase-env.check.mjs vista-previa.check.mjs"
   },
   "keywords": [
     "vue",

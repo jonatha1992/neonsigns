@@ -65,7 +65,7 @@ function slugify(text: string) {
 }
 
 async function generate() {
-    const hostname = process.env.SITE_HOSTNAME || 'https://cuadros-neon-led.web.app'
+    const hostname = process.env.SITE_HOSTNAME || 'https://cuadros-neon.web.app'
     const productUrls = await getProductUrls()
     const urls = [...staticRoutes, ...productUrls]
 
